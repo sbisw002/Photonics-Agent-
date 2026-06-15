@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+
+# LLM interaction logs — may contain prompts or credentials; scan before
+# committing if you choose to include them
+logs/
+
+# Redundant archives — the repo is the source of truth, not snapshots
+*.zip
+*.tar.gz
+
+# Secrets — never commit
+.env
+*.key
+**/secrets*

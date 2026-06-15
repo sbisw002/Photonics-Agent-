@@ -1,0 +1,1223 @@
+{
+  "task": {
+    "task_name": "multistep_widegap",
+    "description": "Determine how the coupling coefficient kappa at the nominal directional-coupler design (500 nm width, 220 nm height, 1550 nm wavelength) varies across a wide gap range, refining toward the region of steepest kappa change.",
+    "nominal_waveguide_width_nm": 500.0,
+    "nominal_waveguide_height_nm": 220.0,
+    "nominal_gap_nm": 200.0,
+    "nominal_wavelength_nm": 1550.0,
+    "swept_parameter": "gap_nm",
+    "sweep_min": 150.0,
+    "sweep_max": 300.0,
+    "n_points_min": 3,
+    "n_points_max": 5
+  },
+  "levels": [
+    {
+      "level": 0,
+      "range_min": 150.0,
+      "range_max": 300.0,
+      "plan": {
+        "swept_parameter": "gap_nm",
+        "swept_values": [
+          150.0,
+          175.0,
+          200.0,
+          225.0,
+          250.0,
+          275.0,
+          300.0
+        ],
+        "rationale": "Seven values evenly spaced across the [150.0, 300.0] range, ensuring coverage of the nominal point and a finer resolution near it."
+      },
+      "sweep_result": {
+        "sweep_request": {
+          "specs": [
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 150.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 175.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 200.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 225.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 250.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 275.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 300.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            }
+          ],
+          "sweep_name": "multistep_widegap_L0",
+          "description": "Multi-step level 0: gap_nm in [150.0, 300.0]",
+          "n_workers": 1
+        },
+        "points": [
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 150.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.461092566651402,
+              "n_eff_odd": 2.4286810000734333,
+              "kappa_per_um": 0.06569286416302131,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 150.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 1.9735255241394043
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 175.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.45750641487963,
+              "n_eff_odd": 2.4316181369710113,
+              "kappa_per_um": 0.05247124109148911,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 175.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.257307529449463
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 200.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4542219047429965,
+              "n_eff_odd": 2.433471381763383,
+              "kappa_per_um": 0.04205786487154824,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 200.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.374390125274658
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 225.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4508102431187337,
+              "n_eff_odd": 2.434268435851629,
+              "kappa_per_um": 0.033527496895119274,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 225.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.5590453147888184
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 250.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.448194005384879,
+              "n_eff_odd": 2.435076657627885,
+              "kappa_per_um": 0.026586686030938923,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 250.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.4659910202026367
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 275.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4474020541220765,
+              "n_eff_odd": 2.4367736042914263,
+              "kappa_per_um": 0.021542103165818175,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 275.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.141303062438965
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 300.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4471409535452926,
+              "n_eff_odd": 2.43854428555819,
+              "kappa_per_um": 0.01742401870556947,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 300.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.559589147567749
+          }
+        ],
+        "start_time": "2026-06-03T23:40:39.152050",
+        "end_time": "2026-06-03T23:41:13.485393",
+        "total_elapsed_seconds": 34.333343,
+        "n_workers_used": 1
+      },
+      "assessment": {
+        "kappa_min_per_um": 0.0174,
+        "kappa_max_per_um": 0.0657,
+        "relative_variation": 1.1476770303217478,
+        "verdict": "high_sensitivity",
+        "prose_summary": "Across the swept gap_nm range, the coupling coefficient kappa ranged from 0.0174 to 0.0657 per um, a relative variation of 114.8 percent against the nominal value. This corresponds to high sensitivity. Tight dimensional control is warranted, as small variations in this parameter produce large changes in the coupling coefficient. A refinement sweep over [187.5, 262.5] nm is recommended to resolve the region of steepest change.",
+        "llm_prose_raw": "The coupling coefficient κ varied significantly, from a minimum of 0.0174 per um to a maximum of 0.0657 per um. This wide variation indicates high sensitivity and suggests that tighter control over the gap dimension is necessary for precise device performance.",
+        "refinement_recommended": true,
+        "refinement_rationale": "The kappa values show a clear gradient, indicating a steeper change in this range; refining around the central region would provide more detailed insight into the optimal design parameters.",
+        "refinement_range_min": 187.5,
+        "refinement_range_max": 262.5
+      },
+      "cross_check_warnings": [
+        "WARNING: LLM rel_var=1.4396 vs actual 1.1477; overriding."
+      ]
+    },
+    {
+      "level": 1,
+      "range_min": 187.5,
+      "range_max": 262.5,
+      "plan": {
+        "swept_parameter": "gap_nm",
+        "swept_values": [
+          187.5,
+          200.0,
+          212.5,
+          225.0,
+          237.5,
+          262.5
+        ],
+        "rationale": "Six values evenly spaced across the [187.5, 262.5] range, including and straddling the nominal value of 200.0 to capture the steepest change in kappa."
+      },
+      "sweep_result": {
+        "sweep_request": {
+          "specs": [
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 187.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 200.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 212.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 225.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 237.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 262.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            }
+          ],
+          "sweep_name": "multistep_widegap_L1",
+          "description": "Multi-step level 1: gap_nm in [187.5, 262.5]",
+          "n_workers": 1
+        },
+        "points": [
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 187.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.45405825994204,
+              "n_eff_odd": 2.4312560206060323,
+              "kappa_per_um": 0.046216353279611995,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 187.5,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.525890827178955
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 200.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4542222536129974,
+              "n_eff_odd": 2.4334713817626747,
+              "kappa_per_um": 0.04205857197455282,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 200.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.601219654083252
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 212.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.45192349582048,
+              "n_eff_odd": 2.433534068098589,
+              "kappa_per_um": 0.037272316796654166,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 212.5,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.9211010932922363
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 225.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.450810241363637,
+              "n_eff_odd": 2.434268435852374,
+              "kappa_per_um": 0.033527493336318784,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 225.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.342024564743042
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 237.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.450654053566259,
+              "n_eff_odd": 2.4358277196567926,
+              "kappa_per_um": 0.030050517219128565,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 237.5,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.0604124069213867
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 262.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.449005701501126,
+              "n_eff_odd": 2.437046386110728,
+              "kappa_per_um": 0.024239546691895892,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 262.5,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.6386797428131104
+          }
+        ],
+        "start_time": "2026-06-03T23:43:25.992456",
+        "end_time": "2026-06-03T23:43:56.083560",
+        "total_elapsed_seconds": 30.091104,
+        "n_workers_used": 1
+      },
+      "assessment": {
+        "kappa_min_per_um": 0.0242,
+        "kappa_max_per_um": 0.0462,
+        "relative_variation": 0.5225285965727268,
+        "verdict": "high_sensitivity",
+        "prose_summary": "Across the swept gap_nm range, the coupling coefficient kappa ranged from 0.0242 to 0.0462 per um, a relative variation of 52.3 percent against the nominal value. This corresponds to high sensitivity. Tight dimensional control is warranted, as small variations in this parameter produce large changes in the coupling coefficient. A refinement sweep over [206.25, 243.75] nm is recommended to resolve the region of steepest change.",
+        "llm_prose_raw": "The coupling coefficient κ varied widely from 0.0242 to 0.0462 per um across the gap range, indicating a high sensitivity to variations in the coupler's geometry. This warrants tighter dimensional control to ensure consistent performance.",
+        "refinement_recommended": true,
+        "refinement_rationale": "The kappa values show a smooth gradient with steeper changes near the nominal gap, suggesting further refinement around this region would provide more detailed insight into the optimal design parameters.",
+        "refinement_range_min": 206.25,
+        "refinement_range_max": 243.75
+      },
+      "cross_check_warnings": [
+        "WARNING: LLM rel_var=0.7489 vs actual 0.5225; overriding."
+      ]
+    },
+    {
+      "level": 2,
+      "range_min": 206.25,
+      "range_max": 243.75,
+      "plan": {
+        "swept_parameter": "gap_nm",
+        "swept_values": [
+          206.25,
+          212.5,
+          220.0,
+          232.5,
+          243.75
+        ],
+        "rationale": "Five values evenly spaced across the [206.25, 243.75] range, ensuring the nominal point (220.0) is included."
+      },
+      "sweep_result": {
+        "sweep_request": {
+          "specs": [
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 206.25,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 212.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 220.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 232.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 243.75,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            }
+          ],
+          "sweep_name": "multistep_widegap_L2",
+          "description": "Multi-step level 2: gap_nm in [206.25, 243.75]",
+          "n_workers": 1
+        },
+        "points": [
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 206.25,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4534796667813255,
+              "n_eff_odd": 2.4339343959238833,
+              "kappa_per_um": 0.03961501892784711,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 206.25,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 3.002417802810669
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 212.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4519232724597004,
+              "n_eff_odd": 2.4335340681023747,
+              "kappa_per_um": 0.037271864073765086,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 212.5,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.370321273803711
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 220.0,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.450532828806288,
+              "n_eff_odd": 2.4334512368750145,
+              "kappa_per_um": 0.0346215507889725,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 220.0,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.235326051712036
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 232.5,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.451328772280958,
+              "n_eff_odd": 2.4357594387119303,
+              "kappa_per_um": 0.03155645416886858,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 232.5,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.566725254058838
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 243.75,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.449296298363269,
+              "n_eff_odd": 2.435334406825536,
+              "kappa_per_um": 0.02829843605494178,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 243.75,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.2982375621795654
+          }
+        ],
+        "start_time": "2026-06-03T23:46:16.948656",
+        "end_time": "2026-06-03T23:46:41.423283",
+        "total_elapsed_seconds": 24.474627,
+        "n_workers_used": 1
+      },
+      "assessment": {
+        "kappa_min_per_um": 0.0283,
+        "kappa_max_per_um": 0.0396,
+        "relative_variation": 0.2856639521873461,
+        "verdict": "moderate_sensitivity",
+        "prose_summary": "Across the swept gap_nm range, the coupling coefficient kappa ranged from 0.0283 to 0.0396 per um, a relative variation of 28.6 percent against the nominal value. This corresponds to moderate sensitivity. Tighter dimensional control may be warranted depending on the coupling tolerance budget. A refinement sweep over [218.75, 231.25] nm is recommended to resolve the region of steepest change.",
+        "llm_prose_raw": "The coupling coefficient κ varied widely from a minimum of 0.0283 to a maximum of 0.0396 per um, indicating high sensitivity to the gap width. This warrants tighter dimensional control to achieve stable performance.",
+        "refinement_recommended": true,
+        "refinement_rationale": "The kappa values show a smooth gradient across [206.25, 243.75]; refining around the steepest change in this range would provide more detailed insights.",
+        "refinement_range_min": 218.75,
+        "refinement_range_max": 231.25
+      },
+      "cross_check_warnings": [
+        "WARNING: LLM rel_var=0.3515 vs actual 0.2857; overriding.",
+        "WARNING: LLM verdict 'high_sensitivity' inconsistent with rel_var 28.6%; overriding to 'moderate_sensitivity'."
+      ]
+    },
+    {
+      "level": 3,
+      "range_min": 218.75,
+      "range_max": 231.25,
+      "plan": {
+        "swept_parameter": "gap_nm",
+        "swept_values": [
+          219.38,
+          220.63,
+          221.88,
+          223.13,
+          231.25
+        ],
+        "rationale": "Five values evenly spaced across the [218.75, 231.25] range, centered around and including the nominal point."
+      },
+      "sweep_result": {
+        "sweep_request": {
+          "specs": [
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 219.38,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 220.63,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 221.88,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 223.13,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 231.25,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            }
+          ],
+          "sweep_name": "multistep_widegap_L3",
+          "description": "Multi-step level 3: gap_nm in [218.75, 231.25]",
+          "n_workers": 1
+        },
+        "points": [
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 219.38,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4505771403616916,
+              "n_eff_odd": 2.4334058770771025,
+              "kappa_per_um": 0.034803299734013644,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 219.38,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.790038824081421
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 220.63,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4509098542878447,
+              "n_eff_odd": 2.4337715434507117,
+              "kappa_per_um": 0.03473651059411318,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 220.63,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.1909728050231934
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 221.88,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.4508497850517856,
+              "n_eff_odd": 2.4338866710956553,
+              "kappa_per_um": 0.034381415604248816,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 221.88,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.6762661933898926
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 223.13,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.450813508212708,
+              "n_eff_odd": 2.43402331714128,
+              "kappa_per_um": 0.03403092962733338,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 223.13,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 3.02047061920166
+          },
+          {
+            "success": true,
+            "input_spec": {
+              "waveguide_width_nm": 500.0,
+              "waveguide_height_nm": 220.0,
+              "gap_nm": 231.25,
+              "wavelength_nm": 1550.0,
+              "n_silicon": 3.476,
+              "n_oxide": 1.444,
+              "box_width_nm": 4000.0,
+              "box_height_nm": 2000.0,
+              "resolution": 64
+            },
+            "result": {
+              "n_eff_even": 2.451183788784321,
+              "n_eff_odd": 2.435452827981266,
+              "kappa_per_um": 0.03188404573728149,
+              "well_confined": true,
+              "input_spec": {
+                "waveguide_width_nm": 500.0,
+                "waveguide_height_nm": 220.0,
+                "gap_nm": 231.25,
+                "wavelength_nm": 1550.0,
+                "n_silicon": 3.476,
+                "n_oxide": 1.444,
+                "box_width_nm": 4000.0,
+                "box_height_nm": 2000.0,
+                "resolution": 64
+              }
+            },
+            "error_message": null,
+            "elapsed_seconds": 2.5513689517974854
+          }
+        ],
+        "start_time": "2026-06-03T23:49:03.011163",
+        "end_time": "2026-06-03T23:49:28.241652",
+        "total_elapsed_seconds": 25.230489,
+        "n_workers_used": 1
+      },
+      "assessment": {
+        "kappa_min_per_um": 0.0319,
+        "kappa_max_per_um": 0.0348,
+        "relative_variation": 0.07625,
+        "verdict": "low_sensitivity",
+        "prose_summary": "Across the swept gap_nm range, the coupling coefficient kappa ranged from 0.0319 to 0.0348 per um, a relative variation of 7.6 percent against the nominal value. This corresponds to low sensitivity. The design is robust to variation in this parameter over the range examined; no tighter process control is indicated on this basis.",
+        "llm_prose_raw": "Across the swept range, kappa varied from 0.0319 to 0.0348 per um, representing a relative change of 7.6 percent from the nominal value. This indicates moderate sensitivity, suggesting that tighter dimensional control may be beneficial.",
+        "refinement_recommended": false,
+        "refinement_rationale": "",
+        "refinement_range_min": null,
+        "refinement_range_max": null
+      },
+      "cross_check_warnings": [
+        "WARNING: LLM verdict 'moderate_sensitivity' inconsistent with rel_var 8.4%; overriding to 'low_sensitivity'."
+      ]
+    }
+  ],
+  "termination_reason": "llm_declined",
+  "orchestrator_start_time": "2026-06-03T23:40:06.106453",
+  "orchestrator_end_time": "2026-06-03T23:50:56.816141",
+  "total_elapsed_seconds": 650.709688,
+  "llm_model": "qwen2.5:7b",
+  "llm_call_count": 8
+}

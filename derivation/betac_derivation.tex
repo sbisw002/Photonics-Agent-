@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{siunitx}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newcommand{\kab}{\kappa_{ab}}
+\newcommand{\kba}{\kappa_{ba}}
+\newcommand{\betac}{\beta_{c}}
+\newcommand{\neven}{n_{\mathrm{eff},\mathrm{even}}}
+\newcommand{\nodd}{n_{\mathrm{eff},\mathrm{odd}}}
+\newcommand{\beven}{\beta_{\mathrm{even}}}
+\newcommand{\bodd}{\beta_{\mathrm{odd}}}
+\newcommand{\dd}[2]{\frac{d #1}{d #2}}
+
+\title{From Coupled-Mode Theory to the Coupling Strength
+$\betac=\pi(\neven-\nodd)/\lambda$:\\
+A Complete Derivation Following Liu's \emph{Photonic Devices}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The directional-coupler coupling model used by El-Saeed \emph{et~al.}\
+\cite{ElSaeed2024} expresses the cross- and through-coupling power ratios of a
+\mbox{$2\times2$} silicon directional coupler (DC) through a single
+coupling-strength parameter,
+$\betac=\pi(\neven-\nodd)/\lambda$, where $\neven$ and $\nodd$ are the effective
+refractive indices of the even and odd supermodes of the coupled-waveguide
+structure. This note derives that expression from first principles, following
+the coupled-mode-theory (CMT) development of Liu's \emph{Photonic
+Devices}~\cite{Liu2005}, the reference cited by El-Saeed \emph{et~al.}\ for
+their model. We begin from the coupled-mode equations for two interacting
+guided modes, solve them for codirectional coupling, identify the generalized
+beat parameter $\betac=\sqrt{\kab\kba+\delta^2}$, specialize to the
+phase-matched symmetric coupler, and finally connect the abstract coupling
+coefficient $\kappa$ to the measurable supermode index splitting. The result is
+the chain
+$\kappa=\tfrac12(\beven-\bodd)\Rightarrow
+\betac=\pi(\neven-\nodd)/\lambda$, together with the sinusoidal power-exchange
+law $P_{\mathrm{cross}}=\sin^2(\betac\,l)$ that underlies the El-Saeed model.
+\end{abstract}
+
+\section{Introduction and statement of the target}
+\label{sec:intro}
+
+A directional coupler consists of two optical waveguides placed close enough
+that their guided modes overlap and exchange power as they propagate. It is the
+canonical $2\times2$ building block of photonic integrated circuits, used as a
+splitter, tap, or interferometer arm \cite{ElSaeed2024}. El-Saeed
+\emph{et~al.}\ describe the device with the coupled-mode-theory result
+\begin{equation}
+\label{eq:elsaeed}
+r^2 = 1 - m\sin^2(\betac\, l + \phi),
+\qquad
+\kappa^2 = m\sin^2(\betac\, l + \phi),
+\end{equation}
+where $r^2$ and $\kappa^2$ are the through and cross power-coupling ratios,
+$l$ is the interaction length (or angle, for a bent coupler), $\phi$ accounts
+for coupling in the connecting bends, and $m\le 1$ is a matching coefficient
+that caps the maximum achievable cross coupling. The quantity carrying the
+geometry- and wavelength-dependent physics is the coupling strength per unit
+length,
+\begin{equation}
+\label{eq:target}
+\boxed{\;\betac=\frac{\pi\,(\neven-\nodd)}{\lambda}\;,}
+\end{equation}
+where $\neven$ and $\nodd$ are the effective refractive indices of the even
+and odd supermodes, and $\lambda$ is the free-space wavelength.
+
+Our goal is to derive Eq.~\eqref{eq:target} completely, from the coupled-mode
+equations through to the supermode index splitting, following Liu's treatment
+\cite{Liu2005}. A note on notation is essential at the outset, because three
+common sources use overlapping symbols. In Liu's CMT the per-length coupling
+coefficient is written $\kappa$; in the limit relevant here it equals a beat
+parameter $\betac$. El-Saeed \emph{et~al.}\ rename this quantity $\betac$ and
+reserve the symbol $\kappa^2$ for the cross-coupled \emph{power ratio}. Thus the
+$\betac$ of Eq.~\eqref{eq:target} is Liu's $\kappa$, and the $\kappa^2$ of
+Eq.~\eqref{eq:elsaeed} is the power fraction that we will call
+$P_{\mathrm{cross}}$. Keeping this mapping in view prevents the most common
+confusion when comparing the two references.
+
+\section{The coupled-mode equations}
+\label{sec:cme}
+
+Coupled-mode theory begins by expanding the total field of the composite
+structure in the modes of the constituent (uncoupled) waveguides. Let
+$a$ and $b$ label the two guided modes, with propagation constants $\beta_a$ and
+$\beta_b$ and slowly varying amplitudes $A(z)$ and $B(z)$. The presence of the
+second waveguide perturbs the dielectric profile seen by each mode, and
+projecting Maxwell's equations onto the mode basis yields, in Liu's
+formulation, two first-order coupled equations
+\begin{align}
+\label{eq:cme_raw_a}
+\dd{A}{z} &= i\kappa_{aa}A + i\kab\,B\,e^{i(\beta_b-\beta_a)z},\\
+\label{eq:cme_raw_b}
+\dd{B}{z} &= i\kappa_{bb}B + i\kba\,A\,e^{i(\beta_a-\beta_b)z}.
+\end{align}
+Here $\kappa_{aa}$ and $\kappa_{bb}$ are self-coupling coefficients describing
+the perturbation of each mode by the other guide, and $\kab$, $\kba$ are the
+mutual (cross-)coupling coefficients. Each $\kappa$ is an overlap integral of
+the two modal fields weighted by the dielectric perturbation; the key point is
+that, for a $z$-invariant coupler, these coefficients are constants independent
+of $z$. For a lossless waveguide the coupling is Hermitian,
+$\kab=\kba^{*}$, a relation we will use shortly.
+
+The physical content of the coupling coefficients deserves emphasis, because it
+is what ultimately ties the abstract parameter $\kappa$ to the device geometry.
+Each coefficient is an overlap integral of the form
+\begin{equation}
+\label{eq:overlap}
+\kappa_{\mu\nu} \propto \omega\varepsilon_0\!\iint
+\big[n^2(x,y)-n_\nu^2(x,y)\big]\,
+\mathbf{E}_\mu^{*}(x,y)\cdot\mathbf{E}_\nu(x,y)\,dx\,dy,
+\end{equation}
+where $n(x,y)$ is the refractive-index profile of the full coupled structure,
+$n_\nu$ is the profile of the isolated waveguide $\nu$, and
+$\mathbf{E}_\mu,\mathbf{E}_\nu$ are the modal fields. The bracketed factor is
+nonzero only in the region occupied by the \emph{other} waveguide, so the
+integral samples how far the evanescent tail of mode $\nu$ reaches into the core
+of guide $\mu$. This is the precise sense in which coupling is an
+evanescent-overlap effect: as the inter-guide gap widens, the tails decay and
+$\kappa$ falls quasi-exponentially; as the gap narrows, the overlap grows and
+$\kappa$ increases. The same integral explains why $\kappa$ depends on
+wavelength (longer wavelengths are less confined, with longer evanescent tails
+and larger overlap) and on the waveguide width and height (which set the
+confinement). All of the geometry dependence of the coupler therefore enters
+through Eq.~\eqref{eq:overlap}; the dynamics that follow treat $\kappa$ as a
+given constant.
+
+It is convenient to absorb the self-coupling terms and the rapidly oscillating
+phase factors into redefined amplitudes. Writing
+$A(z)=\tilde A(z)e^{i\kappa_{aa}z}$ and $B(z)=\tilde B(z)e^{i\kappa_{bb}z}$ and
+introducing the \emph{phase-mismatch parameter}
+\begin{equation}
+\label{eq:delta}
+2\delta = \Delta\beta = \beta_b-\beta_a
+\end{equation}
+(generalized, in the periodic-grating case, to $2\delta=\Delta\beta+qK$ with
+grating wavevector $K$), the system reduces to the clean canonical form
+\begin{align}
+\label{eq:cme_a}
+\dd{\tilde A}{z} &= i\kab\,\tilde B\,e^{\,i2\delta z},\\
+\label{eq:cme_b}
+\dd{\tilde B}{z} &= i\kba\,\tilde A\,e^{-i2\delta z},
+\end{align}
+with $\kab$ and $\kba$ now constants. Equations~\eqref{eq:cme_a}
+and~\eqref{eq:cme_b} are the starting point for every subsequent result. The
+parameter $\delta$ measures how far the two modes are from synchronism: when
+$\delta=0$ the modes are phase matched, share the same phase velocity, and
+exchange power most efficiently. Phase-matched coupling is necessarily
+symmetric, $\kab=\kba^{*}$, irrespective of whether the two modes belong to the
+same or to different waveguides.
+
+\section{Codirectional solution and the beat parameter $\betac$}
+\label{sec:codir}
+
+For a directional coupler both modes propagate in the same ($+z$) direction
+over a length $l$; this is \emph{codirectional} coupling. We solve
+Eqs.~\eqref{eq:cme_a}--\eqref{eq:cme_b} as an initial-value problem, launching
+power into mode $a$ at $z=0$, so that $\tilde A(0)\neq 0$ and $\tilde B(0)=0$.
+
+Differentiating Eq.~\eqref{eq:cme_a} once more and substituting
+Eq.~\eqref{eq:cme_b} eliminates $\tilde B$ and gives a second-order equation for
+$\tilde A$ with constant coefficients. Its characteristic roots define a single
+real beat parameter,
+\begin{equation}
+\label{eq:betac_general}
+\boxed{\;\betac=\sqrt{\kab\kba+\delta^2}\;,}
+\end{equation}
+which is the generalized coupling strength: it combines the intrinsic coupling
+$\kab\kba$ with the phase mismatch $\delta^2$. The solution can be written
+compactly in matrix form,
+\begin{equation}
+\label{eq:matrix}
+\begin{pmatrix}\tilde A(z)\\ \tilde B(z)\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\betac z - \dfrac{i\delta}{\betac}\sin\betac z &
+\dfrac{i\kab}{\betac}\sin\betac z\,e^{\,i\delta(z+z_0)}\\[2.2ex]
+\dfrac{i\kba}{\betac}\sin\betac z\,e^{-i\delta(z+z_0)} &
+\cos\betac z + \dfrac{i\delta}{\betac}\sin\betac z
+\end{pmatrix}
+\begin{pmatrix}\tilde A(0)\\ \tilde B(0)\end{pmatrix}.
+\end{equation}
+With $\tilde B(0)=0$ the amplitudes evolve as
+\begin{align}
+\label{eq:Az}
+\tilde A(z) &= \tilde A(0)\!\left(\cos\betac z - \frac{i\delta}{\betac}\sin\betac z\right)e^{i\delta z},\\
+\label{eq:Bz}
+\tilde B(z) &= \tilde A(0)\,\frac{i\kba}{\betac}\sin\betac z\, e^{-i\delta z}.
+\end{align}
+Forming the modal powers $P_a=|A|^2$ and $P_b=|B|^2$ gives the central
+power-exchange result of codirectional coupling,
+\begin{align}
+\label{eq:Pa}
+\frac{P_a(z)}{P_a(0)} &= \cos^2\betac z + \frac{\delta^2}{\kab\kba}\sin^2\betac z
+\;=\; 1-\frac{\kab\kba}{\betac^{2}}\sin^2\betac z,\\
+\label{eq:Pb}
+\frac{P_b(z)}{P_a(0)} &= \frac{|\kba|^2}{\betac^{2}}\,\sin^2\betac z .
+\end{align}
+Equations~\eqref{eq:Pa} and~\eqref{eq:Pb} already contain the full structure of
+the El-Saeed model~\eqref{eq:elsaeed}. The cross-coupled power oscillates
+sinusoidally in $z$ at the spatial rate $\betac$; its maximum value, attained
+when $\sin^2\betac z=1$, is
+\begin{equation}
+\label{eq:m}
+m \equiv \frac{P_b}{P_a(0)}\bigg|_{\max}
+= \frac{\kab\kba}{\kab\kba+\delta^2}
+= \frac{1}{1+(\delta/|\kappa|)^2},
+\end{equation}
+where in the last step we used $\kab\kba=|\kappa|^2$ for the symmetric case.
+This is exactly the \emph{matching coefficient} $m$ of
+Eq.~\eqref{eq:elsaeed}: a phase mismatch $\delta\neq 0$ caps the achievable
+cross coupling below unity. Equivalently, El-Saeed \emph{et~al.}\ write
+$m=1/[1+(\Delta\beta/2\kappa)^2]$, identical to Eq.~\eqref{eq:m} once
+$2\delta=\Delta\beta$ from Eq.~\eqref{eq:delta} is inserted. Thus the matrix
+solution of CMT reproduces both the sinusoidal form and the amplitude cap of
+the experimental model, and identifies $\betac$ of
+Eq.~\eqref{eq:betac_general} as the parameter multiplying the interaction
+length.
+
+\section{Contrast with contradirectional coupling and power conservation}
+\label{sec:contra}
+
+A brief comparison with the contradirectional case sharpens why the
+directional coupler obeys a sinusoidal rather than a hyperbolic law, and guards
+against a common sign error. When the two coupled modes propagate in
+\emph{opposite} directions---as in a Bragg reflector or a contradirectional
+grating coupler---mode $b$ carries power in the $-z$ direction, and the boundary
+conditions change from an initial-value problem to a two-point boundary-value
+problem with $\tilde A(0)$ specified at one end and $\tilde B(l)$ at the other.
+The characteristic parameter then becomes
+\begin{equation}
+\label{eq:alphac}
+\alpha_c=\sqrt{\kab\kba-\delta^2},
+\end{equation}
+differing from the codirectional $\betac=\sqrt{\kab\kba+\delta^2}$ of
+Eq.~\eqref{eq:betac_general} only in the sign under the radical. This sign
+flips the trigonometric functions into hyperbolic ones: the contradirectional
+coupling efficiency is
+\begin{equation}
+\label{eq:contra_eta}
+\eta=\frac{|\kba|^2\sinh^2\alpha_c l}
+{\betac^{2}\cosh^2\alpha_c l-\delta^2},
+\end{equation}
+and the phase-matched contradirectional case yields
+$\eta=\tanh^2(|\kappa|l)$, which saturates toward unity rather than
+oscillating. The directional coupler is codirectional, so it is governed by the
+oscillatory $\sin^2$ law of Eq.~\eqref{eq:Pb}, and the periodic return of power
+to the input guide---visible as the second half of each beat cycle---is a
+hallmark distinguishing it from a contradirectional reflector.
+
+Power conservation provides a useful consistency check and a subtle caveat. For
+codirectional coupling with input into mode $a$ only, the lossless structure
+requires $P_a(z)+P_b(z)$ to be independent of $z$, since both modes carry power
+in the same direction. From Eqs.~\eqref{eq:Pa}--\eqref{eq:Pb} this sum is
+conserved precisely when $\kab=\kba^{*}$, the Hermitian (lossless) condition
+noted in Sec.~\ref{sec:cme}. When the two coupled modes belong to
+\emph{different} waveguides, however, the naive sum $P_a+P_b$ of modal powers is
+not in general conserved, because the individual-guide modes are not orthogonal
+over the composite cross section; the true conserved quantity involves their
+overlap. This is one of several reasons the supermode description of
+Sec.~\ref{sec:supermode}---in terms of the genuinely orthogonal normal modes of
+the composite structure---is cleaner, and it foreshadows why the supermode
+indices, not the bare coupling integrals, are the robust quantities to compute
+numerically.
+
+\section{The phase-matched symmetric coupler}
+\label{sec:pm}
+
+The directional couplers in the El-Saeed benchmark are \emph{symmetric},
+straight DCs built from two nominally identical strip waveguides. For identical
+waveguides the modes are degenerate, $\beta_a=\beta_b$, so the phase mismatch
+vanishes, $\delta=0$, and the self-coupling coefficients are equal,
+$\kappa_{aa}=\kappa_{bb}$. The mutual coupling becomes real and symmetric,
+$\kab=\kba^{*}\equiv\kappa$ with $\kappa$ real and positive. In this limit the
+beat parameter~\eqref{eq:betac_general} collapses to the intrinsic coupling
+coefficient,
+\begin{equation}
+\label{eq:betac_pm}
+\betac=\sqrt{\kappa^2+0}=|\kappa|,
+\end{equation}
+and the matching coefficient~\eqref{eq:m} reaches unity, $m=1$. This is the
+$m\approx 1$ regime that El-Saeed \emph{et~al.}\ report for the symmetric
+straight DC. The power-exchange laws~\eqref{eq:Pa}--\eqref{eq:Pb} reduce to the
+textbook complementary sinusoids,
+\begin{align}
+\label{eq:Ppm}
+\frac{P_a(z)}{P_a(0)} = \cos^2(|\kappa| z), \qquad
+\frac{P_b(z)}{P_a(0)} = \sin^2(|\kappa| z),
+\end{align}
+so that the cross-coupling efficiency over a coupler of length $l$ is
+\begin{equation}
+\label{eq:eta}
+\eta_{\mathrm{PM}} = \sin^2(|\kappa|\,l),
+\end{equation}
+and the \emph{coupling length} for complete power transfer ($\eta=1$,
+$|\kappa|l=\pi/2$) is
+\begin{equation}
+\label{eq:lc}
+l_{c}^{\mathrm{PM}} = \frac{\pi}{2|\kappa|}.
+\end{equation}
+Equations~\eqref{eq:eta} and~\eqref{eq:lc} are the central design relations:
+the cross-coupled fraction follows $\sin^2(\kappa l)$, a $50{:}50$ splitter
+requires the half-transfer length $l=\pi/(4\kappa)$, and full crossover occurs
+at $l=\pi/(2\kappa)$. Identifying $\betac=|\kappa|$ from
+Eq.~\eqref{eq:betac_pm}, Eq.~\eqref{eq:eta} is precisely the $m=1$, $\phi=0$
+case of the El-Saeed cross-coupling law $\kappa^2=m\sin^2(\betac l+\phi)$ in
+Eq.~\eqref{eq:elsaeed}. The remaining task is to express the coupling
+coefficient $\kappa$ in Eq.~\eqref{eq:betac_pm} in terms of measurable mode
+indices, which is where the supermode picture enters.
+
+\section{The supermode bridge: $\kappa=\tfrac12(\beven-\bodd)$}
+\label{sec:supermode}
+
+The coupled-mode amplitudes $A,B$ describe power flowing between the
+\emph{individual} waveguide modes. The composite two-waveguide structure,
+however, has its own exact eigenmodes---the \emph{supermodes}---which propagate
+without changing shape. Writing the total field as a linear combination of two
+field patterns $E_1(x,y)$ and $E_2(x,y)$ with distinct propagation constants
+$\beta_1$ and $\beta_2$, these are by definition the normal modes of the
+coupled structure. They are the supermodes, and they are exactly what a numerical
+mode solver returns for the two-waveguide cross section.
+
+For the symmetric coupler ($\delta=0$, $\kappa_{aa}=\kappa_{bb}$,
+$\kab=\kba\equiv\kappa$), diagonalizing the coupled-mode system shows that the
+supermodes are the symmetric and antisymmetric combinations of the individual
+modes,
+\begin{equation}
+\label{eq:evenodd}
+E_{\mathrm{even}}=\frac{\hat E_a+\hat E_b}{\sqrt{2}},
+\qquad
+E_{\mathrm{odd}}=\frac{\hat E_a-\hat E_b}{\sqrt{2}},
+\end{equation}
+with propagation constants
+\begin{equation}
+\label{eq:beta_split}
+\beven=\beta+\kappa, \qquad \bodd=\beta-\kappa,
+\end{equation}
+where $\beta=\beta_a+\kappa_{aa}=\beta_b+\kappa_{bb}$ is the common
+self-corrected propagation constant. The even (symmetric) supermode has its two
+lobes in phase and a higher effective index; the odd (antisymmetric) supermode
+has them out of phase and a lower index. Subtracting the two relations in
+Eq.~\eqref{eq:beta_split} isolates the coupling coefficient,
+\begin{equation}
+\label{eq:kappa_split}
+\boxed{\;\kappa=\frac{\beven-\bodd}{2}\;.}
+\end{equation}
+This is the pivotal identity: the abstract CMT coupling coefficient equals half
+the propagation-constant splitting of the two supermodes. The total field
+following input to waveguide $a$ is then the beating superposition
+\begin{equation}
+\label{eq:beat}
+E(\mathbf r)=\tilde A(0)\!\left[E_{\mathrm{even}}(x,y)\,e^{i\beven z}
++E_{\mathrm{odd}}(x,y)\,e^{i\bodd z}\right],
+\end{equation}
+and complete transfer occurs when the two supermodes accumulate a relative
+phase of $\pi$, i.e.\ $(\beven-\bodd)l_c=\pi$, giving
+$l_c=\pi/(\beven-\bodd)=\pi/(2\kappa)$, in exact agreement with
+Eq.~\eqref{eq:lc} obtained from the coupled-mode solution. The two formulations
+---power flowing between individual-guide modes, and two supermodes beating---
+are therefore equivalent descriptions of the same physics, related by
+Eq.~\eqref{eq:kappa_split}.
+
+\section{From propagation constants to refractive indices}
+\label{sec:final}
+
+The final step converts propagation constants to the effective indices that a
+mode solver reports directly. By definition the propagation constant of a guided
+mode of effective index $n_{\mathrm{eff}}$ at free-space wavelength $\lambda$ is
+\begin{equation}
+\label{eq:beta_neff}
+\beta = k_0\,n_{\mathrm{eff}} = \frac{2\pi}{\lambda}\,n_{\mathrm{eff}}.
+\end{equation}
+Applying Eq.~\eqref{eq:beta_neff} to each supermode,
+$\beven=(2\pi/\lambda)\neven$ and $\bodd=(2\pi/\lambda)\nodd$, and substituting
+into the coupling identity~\eqref{eq:kappa_split}, gives
+\begin{equation}
+\label{eq:kappa_neff}
+\kappa=\frac{\beven-\bodd}{2}
+=\frac{1}{2}\,\frac{2\pi}{\lambda}\,(\neven-\nodd)
+=\frac{\pi(\neven-\nodd)}{\lambda}.
+\end{equation}
+Because the coupler is symmetric and phase matched, $\betac=|\kappa|$ from
+Eq.~\eqref{eq:betac_pm}, and therefore
+\begin{equation}
+\label{eq:final}
+\boxed{\;\betac=\frac{\pi(\neven-\nodd)}{\lambda}\;,}
+\end{equation}
+which is precisely the El-Saeed expression, Eq.~\eqref{eq:target}. The
+derivation is complete: starting from the coupled-mode
+equations~\eqref{eq:cme_a}--\eqref{eq:cme_b}, the codirectional solution yields
+the beat parameter $\betac=\sqrt{\kab\kba+\delta^2}$; the symmetric phase-matched
+limit reduces it to $\betac=|\kappa|$ with $\eta=\sin^2(\betac l)$; the supermode
+diagonalization gives $\kappa=\tfrac12(\beven-\bodd)$; and the
+index--propagation-constant relation $\beta=2\pi n_{\mathrm{eff}}/\lambda$ turns
+this into $\betac=\pi(\neven-\nodd)/\lambda$.
+
+\section{Discussion: how the pieces map onto the El-Saeed model}
+\label{sec:discussion}
+
+It is worth restating the logical structure, because the El-Saeed model is more
+general than the idealized result and the generality is physically meaningful.
+The full model~\eqref{eq:elsaeed} carries three ingredients beyond the bare
+$\sin^2(\betac l)$ law, each of which has appeared in the derivation above.
+First, the \emph{matching coefficient} $m$ of Eq.~\eqref{eq:m} is the residual
+of phase mismatch: $m=1$ for the ideal symmetric straight DC (our
+Sec.~\ref{sec:pm}), but $m<1$ whenever asymmetry reintroduces $\delta\neq 0$, as
+in a bent coupler where the inner and outer arms differ. Second, the phase
+offset $\phi$ accounts for additional coupling accumulated in the input and
+output connecting bends, outside the straight interaction region; it is an
+additive constant to the argument $\betac l$ and does not alter the
+identification of $\betac$. Third, the interaction variable is $l=L$ for a
+straight coupler and $l=\theta$ (a coupling angle) for a bent coupler, with the
+effective indices in the bent case computed in cylindrical coordinates; this
+changes how $\betac$ is obtained numerically but not the relation
+$\betac=\pi(\neven-\nodd)/\lambda$ itself.
+
+The practical content of Eq.~\eqref{eq:final} is that the entire
+geometry- and wavelength-dependence of the coupler is encoded in the supermode
+index splitting $\Delta n=\neven-\nodd$, a quantity that a frequency-domain
+eigenmode solver computes directly from the two-waveguide cross section. Because
+$\Delta n$ falls quasi-exponentially with the inter-guide gap---the evanescent
+overlap that drives the coupling weakens as the guides separate---the coupling
+length $l_c=\pi/(2\betac)=\lambda/[2(\neven-\nodd)]$ grows rapidly with gap. The
+wavelength dependence enters both explicitly through $1/\lambda$ and implicitly
+through the dispersion of $\neven$ and $\nodd$; differentiating $\betac$ and
+introducing the group indices $n_{g,\mathrm{even/odd}}=n_{\mathrm{eff}}
+-\lambda\,\partial n_{\mathrm{eff}}/\partial\lambda$ recovers the broadband
+criterion $\Delta n_g=0$ that motivates the bent-coupler design, but that
+analysis sits downstream of the present derivation and is not needed to
+establish Eq.~\eqref{eq:final}.
+
+\section{Worked numerical illustration}
+\label{sec:worked}
+
+To make the chain concrete, consider a representative silicon-on-insulator
+strip-waveguide coupler operating at $\lambda=\SI{1.55}{\micro\meter}$. Suppose
+a frequency-domain eigenmode solver returns, for a given cross section, the two
+supermode effective indices $\neven=2.4500$ and $\nodd=2.4118$, so that the
+index splitting is $\Delta n=\neven-\nodd=0.0382$. Equation~\eqref{eq:final}
+then gives the coupling strength directly,
+\begin{equation}
+\betac=\frac{\pi\,\Delta n}{\lambda}
+=\frac{\pi\times 0.0382}{\SI{1.55}{\micro\meter}}
+\approx \SI{0.0774}{\per\micro\meter},
+\end{equation}
+and the full-transfer coupling length follows from Eq.~\eqref{eq:lc},
+\begin{equation}
+l_c=\frac{\pi}{2\betac}=\frac{\lambda}{2\,\Delta n}
+=\frac{\SI{1.55}{\micro\meter}}{2\times 0.0382}
+\approx \SI{20.3}{\micro\meter}.
+\end{equation}
+A $50{:}50$ splitter, which requires only half of a full transfer
+($\betac l=\pi/4$), is obtained at $l\approx\SI{10.1}{\micro\meter}$, while at
+$l\approx\SI{20.3}{\micro\meter}$ essentially all the power has crossed to the
+neighbouring guide. This sensitivity of the operating point to length is a
+direct consequence of the $\sin^2(\betac l)$ law: an interaction length chosen
+for one coupling ratio can land near a completely different ratio if the
+underlying $\betac$ is mis-estimated, because the phase $\betac l$ then differs
+from its intended value. The example also exposes the leverage of the
+approximation used to compute the supermode indices: since
+$l_c\propto 1/\Delta n$, a fractional error in $\Delta n$ produces an equal
+fractional error in the length needed for a target ratio, so an inaccurate
+effective-index model translates one-to-one into a mis-designed device. This is
+the quantitative reason the index splitting must be obtained from a faithful
+solution of the vector mode problem on the true cross section rather than from a
+reduced approximation.
+
+\section{Summary}
+\label{sec:summary}
+
+We have derived the coupling-strength expression
+$\betac=\pi(\neven-\nodd)/\lambda$ of El-Saeed \emph{et~al.}~\cite{ElSaeed2024}
+from the coupled-mode theory of Liu's \emph{Photonic Devices}~\cite{Liu2005},
+their cited reference. The derivation proceeds in four linked steps:
+(i) the coupled-mode equations~\eqref{eq:cme_a}--\eqref{eq:cme_b} for two
+interacting guided modes; (ii) their codirectional solution, yielding the beat
+parameter $\betac=\sqrt{\kab\kba+\delta^2}$ and the sinusoidal power exchange
+$P_{\mathrm{cross}}\propto\sin^2(\betac z)$ with maximum $m=1/[1+(\delta/\kappa)^2]$;
+(iii) the symmetric, phase-matched limit, in which $\betac=|\kappa|$,
+$\eta=\sin^2(\kappa l)$, and $l_c=\pi/(2\kappa)$; and (iv) the supermode
+diagonalization, giving $\kappa=\tfrac12(\beven-\bodd)$, which combined with
+$\beta=2\pi n_{\mathrm{eff}}/\lambda$ produces the target expression. The
+treatment also clarifies the notation: the El-Saeed $\betac$ is Liu's coupling
+coefficient $\kappa$, while the El-Saeed $\kappa^2$ is the cross-coupled power
+ratio $\eta$. With these identifications, the experimental model
+Eq.~\eqref{eq:elsaeed} is the direct, physically transparent consequence of
+coupled-mode theory applied to a pair of evanescently coupled dielectric
+waveguides.
+
+\bibliographystyle{ieeetr}
+\bibliography{betac_derivation}
+
+\end{document}

@@ -1,0 +1,7 @@
+# Lightweight deps (install with pip). MEEP/MPB come from the photonics-agent
+# conda env, not pip.
+pydantic>=2.0
+pandas
+ollama
+jupyter
+nbformat
